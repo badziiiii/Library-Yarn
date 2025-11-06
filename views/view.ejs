@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css" />
+  <script>
+    async function loadBooks() {
+      const res = await fetch('/api/books');
+      const books = await res.json();
+      const list = document.getElementById('book-list');
+      list.innerHTML = '';
+      books.forEach(book => {
+        const li = document.createElement('li');
+        li.textContent = `${book.title} by ${book.author} (${book.year})`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</head>
+<body onload="loadBooks()">
+  <div class="container">
+    <h1>Available Books</h1>
+    <ul id="book-list"></ul>
+    <a href="/">Logout</a>
+  </div>
+</body>
+</html>
